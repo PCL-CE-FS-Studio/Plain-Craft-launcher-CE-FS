@@ -47,3 +47,11 @@ PCL/
 Thumbs.db
 .exe
 .pubxml
+# ==========================================
+# 6.Rider专属
+# ==========================================
+.idea/
+*.xml
+*.name
+Plain Craft Launcher 2/
+*_wpftmp.csproj

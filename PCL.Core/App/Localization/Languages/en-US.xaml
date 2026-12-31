@@ -97,7 +97,6 @@
     <sys:String x:Key="Common.Installation.NeoForge">NeoForge</sys:String>
     <sys:String x:Key="Common.Installation.OptiFabric">OptiFabric</sys:String>
     <sys:String x:Key="Common.Installation.OptiFine">OptiFine</sys:String>
-    <sys:String x:Key="Common.Installation.QfapiQsl">QFAPI / QSL</sys:String>
     <sys:String x:Key="Common.Installation.Quilt">Quilt</sys:String>
 
     <!-- Config -->
@@ -213,6 +212,27 @@
     <sys:String x:Key="Crash.Report.Environment.ProfileName">Profile name: {0} (login method: {1})</sys:String>
     <sys:String x:Key="Crash.Report.Environment.ProfileSection">- Profile information -</sys:String>
     <sys:String x:Key="Crash.Report.Environment.SelectedJava">Selected Java VM: {0}</sys:String>
+
+    <!-- Crash.Report.JarInJarMod -->
+
+    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateDescription">These mods may conflict with their bundled copies and cause crashes:</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateEntry">{0} [{1}] &lt;-&gt; bundled in {2} ({3})</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateHeuristic">(Matched by mod ID and may include false positives.)</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateNone">None</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateSection">=== Potentially duplicated mods (installed standalone and bundled via Jar-in-Jar) ===</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.JarInJarNone">No Jar-in-Jar information found</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.WarningSection">=== Dependency warnings (missing / version mismatch) ===</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.WarningNone">No dependency issues found.</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.WarningMissing">missing prerequisite(s) [{0}]</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.WarningMismatch">version-incompatible prerequisite(s) [{0}]</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.WarningDisabled">disabled prerequisite(s) [{0}]</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictSection">=== Conflicts (incompatible / discouraged) ===</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictNone">No conflicts found.</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictIncompatible">Incompatible</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictDiscouraged">Discouraged</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.JarInJarSection">=== Jar-in-Jar information (enabled mods only) ===</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.ModListDirectory">Directory: {0}</sys:String>
+    <sys:String x:Key="Crash.Report.JarInJarMod.ModListSection">=== Mod list ===</sys:String>
 
     <!-- Crash.Suggestion -->
 
@@ -634,7 +654,6 @@
     <sys:String x:Key="Download.Install.Compat.RequiresLegacyFabric">Requires Legacy Fabric</sys:String>
     <sys:String x:Key="Download.Install.Compat.RequiresOptiFine">Requires OptiFine</sys:String>
     <sys:String x:Key="Download.Install.Compat.RequiresOptiFineAndFabric">Requires OptiFine &amp; Fabric</sys:String>
-    <sys:String x:Key="Download.Install.Compat.RequiresQuilt">Requires Quilt</sys:String>
 
     <!-- Download.Install.State -->
 
@@ -655,8 +674,6 @@
     <sys:String x:Key="Download.Install.Warning.ModOptiFine">OptiFine has poor compatibility with some mods. Please install it cautiously.</sys:String>
     <sys:String x:Key="Download.Install.Warning.OptiFabric">OptiFine will be unable to run if OptiFabric is not installed!</sys:String>
     <sys:String x:Key="Download.Install.Warning.OptiFabricOld">Please install "OptiFabric Origins" mod after the installation, otherwise OptiFine will be unable to run!</sys:String>
-    <sys:String x:Key="Download.Install.Warning.Qsl">Most of the mods will be unable to run if QFAPI / QSL is not installed! If QFAPI / QSL has no available version, you can choose to install Fabric API instead.</sys:String>
-    <sys:String x:Key="Download.Install.Warning.QuiltFabricApi">You have selected Fabric API for Quilt, but a compatible QFAPI / QSL version is available. Please consider installing QFAPI / QSL first.</sys:String>
 
     <!-- Download.Left -->
 
@@ -669,7 +686,6 @@
     <sys:String x:Key="Download.Left.Forge">Forge</sys:String>
     <sys:String x:Key="Download.Left.Hint.Refreshing">Refreshing...</sys:String>
     <sys:String x:Key="Download.Left.Installation">Installation</sys:String>
-    <sys:String x:Key="Download.Left.DevTools">Developer Tools</sys:String>
     <sys:String x:Key="Download.Left.LabyMod">LabyMod</sys:String>
     <sys:String x:Key="Download.Left.LegacyFabric">Legacy Fabric</sys:String>
     <sys:String x:Key="Download.Left.LiteLoader">LiteLoader</sys:String>
@@ -678,7 +694,6 @@
     <sys:String x:Key="Download.Left.Modpack">Modpacks</sys:String>
     <sys:String x:Key="Download.Left.NeoForge">NeoForge</sys:String>
     <sys:String x:Key="Download.Left.Optifine">OptiFine</sys:String>
-    <sys:String x:Key="Download.Left.Quilt">Quilt</sys:String>
     <sys:String x:Key="Download.Left.ResourcePack">Resource packs</sys:String>
     <sys:String x:Key="Download.Left.Shader">Shaders</sys:String>
     <sys:String x:Key="Download.Left.World">Worlds</sys:String>
@@ -693,7 +708,6 @@
     <sys:String x:Key="Download.Source.MojangOfficial">Mojang official source</sys:String>
     <sys:String x:Key="Download.Source.NeoForgeOfficial">NeoForge official source</sys:String>
     <sys:String x:Key="Download.Source.OptiFineOfficial">OptiFine official source</sys:String>
-    <sys:String x:Key="Download.Source.QuiltOfficial">Quilt official source</sys:String>
     <sys:String x:Key="Download.Source.Tag.Uvmc">UVMC Exclusive</sys:String>
 
     <!-- Download.Version -->
@@ -717,7 +731,6 @@
     <sys:String x:Key="Download.Version.Installer.Fabric.Filter">Fabric installer (*.jar)|*.jar</sys:String>
     <sys:String x:Key="Download.Version.Installer.LabyMod.Filter">LabyMod installer (*.jar)|*.jar</sys:String>
     <sys:String x:Key="Download.Version.Installer.LegacyFabric.Filter">Legacy Fabric installer (*.jar)|*.jar</sys:String>
-    <sys:String x:Key="Download.Version.Installer.Quilt.Filter">Quilt installer (*.jar)|*.jar</sys:String>
     <sys:String x:Key="Download.Version.LabyMod.Intro.Description">LabyMod is an optimization client for Minecraft.&#xA;This page offers the LabyMod installer for download. After downloading, you need to complete the installation process manually through the installer.</sys:String>
     <sys:String x:Key="Download.Version.LabyMod.Intro.Title">Introduction of LabyMod</sys:String>
     <sys:String x:Key="Download.Version.LabyMod.LoadingList">Getting LabyMod list...</sys:String>
@@ -741,9 +754,6 @@
     <sys:String x:Key="Download.Version.Optifine.Intro.Title">Introduction of OptiFine</sys:String>
     <sys:String x:Key="Download.Version.Optifine.LoadingList">Getting OptiFine list...</sys:String>
     <sys:String x:Key="Download.Version.Optifine.Snapshot">Snapshot</sys:String>
-    <sys:String x:Key="Download.Version.Quilt.Intro.Description">Quilt Loader is a lightweight, modular mod loader for modern versions of Minecraft.&#xA;You must install it before using any Quilt mods. This page offers the Quilt installer for download. After downloading, you need to complete the installation process manually through the installer.</sys:String>
-    <sys:String x:Key="Download.Version.Quilt.Intro.Title">Introduction of Quilt</sys:String>
-    <sys:String x:Key="Download.Version.Quilt.LoadingList">Getting Quilt list...</sys:String>
     <sys:String x:Key="Download.Version.ReleaseDate">Released on {0}</sys:String>
     <sys:String x:Key="Download.Version.SaveAs">Save as</sys:String>
     <sys:String x:Key="Download.Version.SaveInstaller">Save installer</sys:String>
@@ -964,6 +974,7 @@
     <sys:String x:Key="Instance.Overall.Reset.ConfirmMessage">Are you sure you want to reset instance {0}?&#xA;PCL CE will try to re-download this instance's resource file information from the internet and perform automatic installation.</sys:String>
     <sys:String x:Key="Instance.Overall.Reset.ConfirmTitle">Reset instance confirmation</sys:String>
     <sys:String x:Key="Instance.Overall.Reset.NotSupported">This instance does not support reset yet!</sys:String>
+    <sys:String x:Key="Instance.Overall.Reset.QuiltUnsupported">Cannot reset: Quilt is no longer supported by this launcher.</sys:String>
     <sys:String x:Key="Instance.Overall.Script.ExportFailed">Export launch script failed</sys:String>
     <sys:String x:Key="Instance.Overall.Script.Exporting">Exporting launch script...</sys:String>
     <sys:String x:Key="Instance.Overall.Script.ExportingWarning">Exporting launch script... (Note: using the script to launch may cause your login session to expire!)</sys:String>
@@ -1074,6 +1085,41 @@
     <sys:String x:Key="Instance.Resource.Mod.Disabled.Message">You need to install a mod loader such as Forge, Fabric, etc. to use mods. Please go to the download page to install one.&#xA;If you have already installed a mod loader, you may have selected the wrong instance. Please switch to the correct instance.</sys:String>
     <sys:String x:Key="Instance.Resource.Mod.Disabled.SelectInstance">Select an instance</sys:String>
     <sys:String x:Key="Instance.Resource.Mod.Disabled.Title">This instance cannot install mods</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Entry">Mod Relations</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Entry.ToolTip">View mod dependencies, missing prerequisites and bundled (Jar-in-Jar) structure</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Message">An overview of dependencies and bundled structure between mods. Disabling or deleting a mod will warn about affected dependencies.</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.ParsePending.Title">Mods still loading</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.ParsePending.Message">Embedded mod relationships are still being analyzed in the background. Dependency cascade detection may be incomplete right now and could miss mods that should be handled together. Continue anyway?</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Empty.Title">No mod relations to analyze</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Empty.Message">None of this instance's mods declare dependencies or bundle other mods, or the mod list has not finished loading.</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Section.Warnings">Warnings</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Section.Conflicts">Conflicts</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Conflict.Tooltip">Incompatible: cannot load together; installing both will crash the game or prevent startup — remove one.&#10;Discouraged: can load together, but the author flagged compatibility issues that may cause bugs or broken features.</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Conflict.Incompatible">Incompatible</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Conflict.Discouraged">Discouraged</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Conflict.Pair">{0} and {1}</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Section.Relations">Mod relations</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Section.Bundled">Bundled mods</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Warning.Missing">{0} is missing prerequisite(s): {1}</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Warning.VersionMismatch">{0} has version-incompatible prerequisite(s): {1}</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Warning.VersionMismatch.Detail">{0} {1} (detected: {2})</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Warning.Disabled">{0} has disabled prerequisite(s): {1}</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Dep.Installed">Installed</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Dep.Disabled">Disabled</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Dep.Bundled">Bundled</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Dep.VersionMismatch">Version mismatch</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Dep.Missing">Missing</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Dep.Optional">[optional]</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Bundled.Current">✓ used by this instance</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Bundled.Incompatible">⚠ incompatible with this version</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Bundled.Versions">{0} versions</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Bundled.From">[bundled · from {0}]</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Search.Hint">Search mods: name / ModId / dependency</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Cascade.OnlySelf">Only this mod</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Cascade.WithDisable">Also disable mods that depend on it</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Cascade.WithDelete">Also delete mods that depend on it</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Cascade.DisableTitle">Disabling this mod affects {0} mod(s) that depend on it. Choose how to proceed:</sys:String>
+    <sys:String x:Key="Instance.Resource.Mod.JarInJar.Cascade.DeleteTitle">Deleting this mod affects {0} mod(s) that depend on it. Choose how to proceed:</sys:String>
     <sys:String x:Key="Instance.Resource.Schematic.DownloadMod">Download Litematica</sys:String>
     <sys:String x:Key="Instance.Resource.Schematic.Unavailable.Message">You may need to install the Litematica mod first. If you have already installed one, please launch the game once.&#xA;Alternatively, you may have selected the wrong instance. Please use the instance selection button to switch instances.</sys:String>
     <sys:String x:Key="Instance.Resource.Schematic.Unavailable.Title">Schematics unavailable for this instance</sys:String>
@@ -1990,6 +2036,7 @@
     <sys:String x:Key="Minecraft.Download.Modpack.OptionalFile.Title">Download optional file</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.PathOutsideInstance.Message">A file path in the modpack exceeds the instance folder. Please report this issue to the modpack author!&#xA;Incorrect file: {0}</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.PathOutsideInstance.Title">File path validation failed</sys:String>
+    <sys:String x:Key="Minecraft.Download.Modpack.QuiltUnsupported">Cannot install this modpack: Quilt is no longer supported by this launcher.</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.RarUnsupported">PCL CE cannot handle .rar archive files. Please extract and re-archive them in .zip format and try again!</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.SelectEmptyFolder.Message">Next, select an empty folder. The modpack will be installed there.</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.SelectTargetFolder.Title">Select installation target (must be an empty folder)</sys:String>
@@ -2034,7 +2081,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeMissingAssets">Analyze missing assets</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeMissingLibraries">Analyze missing libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeOptiFineLibraries">Analyze OptiFine libraries</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.AnalyzeQuiltLibraries">Analyze Quilt libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeRequiredAssets.Side">Analyze required assets (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaAndLabyModLibrariesSide">Analyze Vanilla and LabyMod libraries (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaLibraries.Side">Analyze Vanilla libraries (side loader)</sys:String>
@@ -2064,7 +2110,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFabric">Download OptiFabric</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineLibraries">Download OptiFine libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineMainFile">Download OptiFine main file</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadQfapiQsl">Download QFAPI / QSL</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadServerFile">Download server file</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAndLabyModLibrariesSide">Download Vanilla and LabyMod libraries (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAssets">Download Vanilla assets</sys:String>
@@ -2094,11 +2139,9 @@
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLoaderDetails">Obtain {0} details</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainOptiFineDownloadUrl">Obtain OptiFine URI</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainOptiFineUrl">Obtain OptiFine URI</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.ObtainQuiltMainFileUrl">Obtain Quilt main file URI</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainVanillaJsonUrl">Obtain Vanilla JSON URL</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.OptiFineDownload">OptiFine {0} download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.PrepareLoaderDownload">Prepare to download {0}</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.QuiltInstallerDownload">Quilt {0} installer download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.StartLiteLoaderDependencyDownload">Start LiteLoader dependency download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.UpdateAssetsIndex.Background">Update assets index (background)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.VanillaJsonDownload">Download Vanilla JSON</sys:String>
@@ -2936,6 +2979,11 @@
     <sys:String x:Key="Setup.Misc.System.MaxLogLines">Real-time log lines</sys:String>
     <sys:String x:Key="Setup.Misc.System.MaxLogLines.ToolTip">Maximum number of lines displayed in the real-time log feature. Old logs are automatically deleted when exceeded.</sys:String>
     <sys:String x:Key="Setup.Misc.System.MaxLogLines.Unlimited">Unlimited</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe">Stop using PCL CE</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.ContinueAndRemove">Continue and remove instance configs</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message">This will delete all PCL CE settings, cached data, saved account information, and other related data from this computer. Your acceptance of any license agreements will also be revoked. PCL CE will close automatically when the process is complete.&#xA;&#xA;The following cannot be removed automatically:&#xA;- Local data from other PCL CE installations on this computer&#xA;- Your Natayark account&#xA;&#xA;To also remove PCL CE configuration files from Minecraft instances, choose "Continue and remove instance configs". This will not affect Minecraft settings, mods, saves, or other game data.&#xA;&#xA;This action cannot be undone. Are you sure you want to continue?</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message.Final">This is the final warning! Are you sure you want to continue?&#xA;All PCL CE data on this computer will be lost forever! (A long time!)</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Title">Stop using PCL CE?</sys:String>
     <sys:String x:Key="Setup.Misc.System.Telemetry">Enable telemetry data collection</sys:String>
     <sys:String x:Key="Setup.Misc.System.Telemetry.ToolTip">When enabled, the launcher will collect and report errors and device environment information. This helps developers fix potential issues and better plan and develop the launcher.&#xA;The following information will be collected: launcher errors, launcher version information and identifier, Windows system version and architecture, installed physical memory size, NAT and IPv6 support status, and whether original PCL, HMCL, or BakaXL have been used.&#xA;&#xA;This data is not associated with you, and we will never sell it to any third party. Not enabling this will not affect other features, but may affect developers' ability to fix potential bugs.&#xA;&#xA;This change will take effect after restarting the launcher.</sys:String>
     <sys:String x:Key="Setup.Misc.System.Title">System</sys:String>
@@ -3560,116 +3608,4 @@
     <sys:String x:Key="Watcher.WindowLoaded">Minecraft window loaded: {0} ({1})</sys:String>
     <sys:String x:Key="Watcher.WindowMaximized">Minecraft window maximized: {0}</sys:String>
 
-
-    <!-- Git Clone / Git and SSH / Gradle Build -->
-
-    <sys:String x:Key="Main.Exit.HasRunningTask">A clone or build task is running and will be interrupted if you exit. Exit anyway?</sys:String>
-    <sys:String x:Key="Setup.About.Code.Name">Community edition author: Engineer Zoya</sys:String>
-    <sys:String x:Key="Setup.GitClone.Title">Git Clone</sys:String>
-    <sys:String x:Key="Setup.GitClone.Text">Enter a repository address to clone it to a local folder in one click.</sys:String>
-    <sys:String x:Key="Setup.GitClone.RepositoryUrl">Repository URL:</sys:String>
-    <sys:String x:Key="Setup.GitClone.SavePath">Save path:</sys:String>
-    <sys:String x:Key="Setup.GitClone.BtnBrowse">Browse...</sys:String>
-    <sys:String x:Key="Setup.GitClone.BtnStart">Start Clone</sys:String>
-    <sys:String x:Key="Setup.GitClone.LogTitle">Run log:</sys:String>
-    <sys:String x:Key="Setup.GitClone.MissingEnv.Hint">Git was not found on this computer. Go to the official Git download page now?</sys:String>
-    <sys:String x:Key="Setup.GitClone.MissingEnv.Title">Missing Dependency</sys:String>
-    <sys:String x:Key="Setup.GitClone.Window.SelectPath">Select a folder to save the clone into</sys:String>
-    <sys:String x:Key="Setup.GitClone.PathEmpty.Hint">The address or path cannot be empty.</sys:String>
-    <sys:String x:Key="Setup.GitClone.Hint.Title">Notice</sys:String>
-    <sys:String x:Key="Setup.GitClone.RTS">Getting ready...</sys:String>
-    <sys:String x:Key="Setup.GitClone.Success">Clone succeeded.</sys:String>
-    <sys:String x:Key="Setup.GitClone.Egg">[Git] Tried to reach GitHub in a way that cannot possibly work... failed</sys:String>
-    <sys:String x:Key="Setup.GitClone.Egg.Solution">Hint: GitHub may be unreachable from your current network. Check your connection, or use a lawful network accelerator (such as Watt Toolkit) and try again.</sys:String>
-    <sys:String x:Key="Setup.GitClone.PerError1">Clone failed: the target path permissions are too strict, so Git refused the operation for safety.</sys:String>
-    <sys:String x:Key="Setup.GitClone.PerError.Solution">Solution: copy the command below, run it in an administrator CMD window, and try again:</sys:String>
-    <sys:String x:Key="Setup.GitClone.PerError.Solution.Command">git config --global --add safe.directory "{0}"</sys:String>
-    <sys:String x:Key="Setup.GitClone.Failed">An error occurred: "{0}"</sys:String>
-    <sys:String x:Key="Setup.GitClone.Log.FolderNotEmpty">The target folder is not empty; clone cancelled.</sys:String>
-    <sys:String x:Key="Setup.GitClone.Log.CheckoutProgress">Checkout progress: {0:F1}%</sys:String>
-    <sys:String x:Key="Setup.GitClone.Log.Receiving">Receiving objects... received: {0:F2} MB</sys:String>
-    <sys:String x:Key="Setup.GitClone.Log.Done">Clone complete.</sys:String>
-    <sys:String x:Key="Setup.GitClone.Ssh.Disabled.Title">SSH Not Enabled</sys:String>
-    <sys:String x:Key="Setup.GitClone.Ssh.Disabled.Hint">An SSH address was detected. SSH cloning is an advanced feature and is currently turned off: enable it in Settings &gt; Tools &gt; Git and SSH and try again.</sys:String>
-    <sys:String x:Key="Setup.GitClone.GitStartFailed">Failed to start the git process. Check that Git is fully installed and your account can execute it. Reason: {0}</sys:String>
-    <sys:String x:Key="Setup.Left.Item.Git">Git and SSH</sys:String>
-    <sys:String x:Key="Setup.Git.Page.Title">SSH Clone (Advanced)</sys:String>
-    <sys:String x:Key="Setup.Git.Ssh.Check">Enable SSH cloning</sys:String>
-    <sys:String x:Key="Setup.Git.Ssh.Desc">When enabled, the Git Clone page accepts git@ and ssh:// addresses and clones through the SSH channel bundled with your local Git. On first use, generate a key below and add the public key to your Git host's SSH Keys settings.</sys:String>
-    <sys:String x:Key="Setup.Git.Keygen.Title">SSH Key Management</sys:String>
-    <sys:String x:Key="Setup.Git.Keygen.Btn">Generate Key (ed25519)</sys:String>
-    <sys:String x:Key="Setup.Git.OpenDir.Btn">Open .ssh Folder</sys:String>
-    <sys:String x:Key="Setup.Git.Keygen.Done.Title">SSH Key Ready</sys:String>
-    <sys:String x:Key="Setup.Git.Keygen.Done.Hint">The public key has been copied to your clipboard. Add it to your Git host's SSH Keys settings (GitHub / Gitee):{0}&#xA;{0}&#xA;Security notice: the generated private key has no passphrase (so cloning needs no input). Make sure only you can access the .ssh folder, and never send id_ed25519 to anyone or upload it.</sys:String>
-    <sys:String x:Key="Setup.Git.Keygen.Failed">Failed to generate the SSH key: {0}</sys:String>
-    <sys:String x:Key="Setup.Git.Keygen.ExitCode">ssh-keygen exited with code {0}</sys:String>
-    <sys:String x:Key="Setup.Git.Keygen.StartFailed">Failed to start ssh-keygen. Check that the OpenSSH Client feature is available on this system.</sys:String>
-    <sys:String x:Key="Gradle.Build.Name">Gradle Build</sys:String>
-    <sys:String x:Key="Setup.Left.Item.Gradle">Gradle Build</sys:String>
-    <sys:String x:Key="Gradle.Build.Hint">After cloning a modpack or mod repository, select its root folder to build it in one click; no commands needed. The first build downloads the matching Gradle and then its dependencies, so it takes a while. This is normal.</sys:String>
-    <sys:String x:Key="Gradle.Build.ProjectDir">Project folder:</sys:String>
-    <sys:String x:Key="Gradle.Build.Version">Gradle version:</sys:String>
-    <sys:String x:Key="Gradle.Build.Version.ToolTip">"Auto" prefers the project's own gradlew, then the gradle on your system PATH. Choosing a specific version downloads it automatically.</sys:String>
-    <sys:String x:Key="Gradle.Build.Version.Auto">Auto (prefer the project wrapper)</sys:String>
-    <sys:String x:Key="Gradle.Build.Version.Installed">{0} (downloaded)</sys:String>
-    <sys:String x:Key="Gradle.Build.Window.SelectDir">Select the project root folder to build</sys:String>
-    <sys:String x:Key="Gradle.Build.BtnStart">Start Build</sys:String>
-    <sys:String x:Key="Gradle.Build.BtnCancel">Cancel Build</sys:String>
-    <sys:String x:Key="Gradle.Build.Cancelled">Build cancelled.</sys:String>
-    <sys:String x:Key="Gradle.Build.DirEmpty">Select a project folder first.</sys:String>
-    <sys:String x:Key="Gradle.Build.RTS">Getting ready to build...</sys:String>
-    <sys:String x:Key="Gradle.Build.LogTitle">Build Log</sys:String>
-    <sys:String x:Key="Gradle.Build.Success">Build succeeded. The artifact has been written to the project's build/libs folder.</sys:String>
-    <sys:String x:Key="Gradle.Build.Failed">Build failed. Check the log below for details.</sys:String>
-    <sys:String x:Key="Gradle.Build.Error">Build error: {0}</sys:String>
-    <sys:String x:Key="Gradle.Build.Err.Unknown">An unexpected error occurred. See the log file for details.</sys:String>
-    <sys:String x:Key="Gradle.Build.Err.ExtractNoBat">gradle.bat was not found after extraction: {0}</sys:String>
-    <sys:String x:Key="Gradle.Build.Err.NoExecutable">No executable file found for Gradle {0}.</sys:String>
-    <sys:String x:Key="Gradle.Build.Err.StartFailed">Failed to start the Gradle process: {0}</sys:String>
-    <sys:String x:Key="Gradle.Build.Err.Download">Failed to download Gradle: {0}</sys:String>
-    <sys:String x:Key="Gradle.Build.Table.Title">Version Reference (which Gradle to use)</sys:String>
-    <sys:String x:Key="Gradle.Build.Table.Mc">Minecraft</sys:String>
-    <sys:String x:Key="Gradle.Build.Table.Java">JDK</sys:String>
-    <sys:String x:Key="Gradle.Build.Table.Gradle">Gradle</sys:String>
-    <sys:String x:Key="Gradle.Build.Table.Loader">Loader</sys:String>
-    <sys:String x:Key="Gradle.Build.Table.Apply">Apply</sys:String>
-    <sys:String x:Key="Gradle.Build.Table.Applied">Gradle {0} selected. Click "Start Build" to begin.</sys:String>
-    <sys:String x:Key="Gradle.Build.Table.NotInList">Gradle {0} is not in the common version list. Configure it manually in Settings &gt; Gradle Build.</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.DownloadStart">Downloading Gradle {0}...</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.Download">Downloading... {0:F1}%</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.DownloadMb">Downloading... {0:F1} MB downloaded</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.DownloadDone">Download complete; extracting...</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.Extract">Extracting... {0:F0}%</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.ExtractDone">Extraction complete.</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.BuildStart">Running the build command...</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.BuildSuccess">Build succeeded.</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.BuildFailed">Build failed: {0}</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.MissingScript">No build.gradle / settings.gradle was found in this project folder, so it cannot be built.</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.MissingGradle">The project has no gradlew and there is no gradle on the system PATH. Choose a specific Gradle version above; it will be downloaded automatically.</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.JavaSelected">Automatically using JDK {0} ({1}) for the build.</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.WrapperBypass">The project wrapper requests Gradle {0}; building with the launcher's own copy instead (avoiding a download URL inside the project that may not work).</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.Heartbeat">Still building... ({0:F0} seconds elapsed; the first build downloads dependencies, so please be patient. If nothing happens for a long time, click "Cancel Build".)</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.FullLogSaved">Full build log saved: {0}</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.BuildTimeout">Build timed out: no output for a long time (the network may be stuck), so it was stopped automatically. Enable full logs in Settings and retry to investigate.</sys:String>
-    <sys:String x:Key="Gradle.Build.Log.NoCompatibleJava">No JDK compatible with the target Gradle version was found (that version supports up to JDK {0:F0}). Install a suitable JDK, or specify one manually in Settings &gt; Gradle Build.</sys:String>
-    <sys:String x:Key="Gradle.Setup.Title">Gradle Build</sys:String>
-    <sys:String x:Key="Gradle.Setup.DefaultVersion">Default version:</sys:String>
-    <sys:String x:Key="Gradle.Setup.Desc">Set the default Gradle version for the build page and the JDK used when building. "Auto" prefers the project's own gradlew, which is the most compatible option; "Auto" for the JDK picks a version compatible with the target Gradle (for example, Gradle 8.12 does not support JDK 25, so a lower compatible version is used), avoiding build errors such as "Unsupported class file major version".</sys:String>
-    <sys:String x:Key="Gradle.Setup.JavaHome">Build JDK:</sys:String>
-    <sys:String x:Key="Gradle.Setup.JavaHome.ToolTip">Gradle reads JAVA_HOME first when building. If your system JAVA_HOME points to a JDK that is too new (such as JDK 25), Gradle may fail outright; keep "Auto" and the launcher will pick a compatible version.</sys:String>
-    <sys:String x:Key="Gradle.Setup.JavaHome.Auto">Auto (JDK compatible with the Gradle version)</sys:String>
-    <sys:String x:Key="Gradle.Setup.JavaHome.Item">JDK {0}  {1}</sys:String>
-    <sys:String x:Key="Gradle.Setup.FullLog">Save full build log</sys:String>
-    <sys:String x:Key="Gradle.Setup.FullLog.ToolTip">When enabled, the full stdout / stderr output of every build is saved to the log folder to help diagnose failures. Off by default; only a key summary is shown on failure.</sys:String>
-    <sys:String x:Key="Gradle.Setup.OpenLog">Open Log Folder</sys:String>
-    <sys:String x:Key="Gradle.Setup.Mirror">Use mainland China Maven mirrors</sys:String>
-    <sys:String x:Key="Gradle.Setup.Mirror.ToolTip">Some overseas Maven repositories (such as maven.neoforged.net) are unreachable from mainland China and make builds hang for a long time. When enabled, Alibaba Cloud / Huawei Cloud mirrors are imported automatically, greatly improving first-build success. Keeping it on is recommended.</sys:String>
-    <sys:String x:Key="Gradle.Setup.Cache.Title">Locally Downloaded Gradle</sys:String>
-    <sys:String x:Key="Gradle.Setup.Cache.Empty">No Gradle versions have been downloaded yet; they are downloaded on demand when building.</sys:String>
-    <sys:String x:Key="Gradle.Setup.Cache.Delete">Delete</sys:String>
-    <sys:String x:Key="Gradle.Setup.Cache.Delete.Confirm">Delete the locally downloaded Gradle {0}? It will be downloaded again on the next build.</sys:String>
-    <sys:String x:Key="Gradle.Setup.Cache.Delete.Failed">Operation failed: {0}</sys:String>
-    <sys:String x:Key="Gradle.Setup.Open.Failed">Failed to open the folder: {0}</sys:String>
-    <sys:String x:Key="Gradle.Setup.Cache.Open">Open Cache Folder</sys:String>
-    <sys:String x:Key="Gradle.Setup.Cache.Refresh">Refresh</sys:String>
 </ResourceDictionary>
