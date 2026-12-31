@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
@@ -16,6 +16,8 @@ namespace PCL;
 
 public static class ModModpack
 {
+    //TODO：此文件未完成对MMC整合包的兼容修复
+    
     // 触发整合包安装的外部接口
     /// <summary>
     ///     弹窗要求选择一个整合包文件并进行安装。
