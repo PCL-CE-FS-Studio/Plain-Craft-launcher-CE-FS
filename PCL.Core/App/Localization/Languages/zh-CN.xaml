@@ -88,6 +88,7 @@
     <sys:String x:Key="Common.Installation.Fabric">Fabric</sys:String>
     <sys:String x:Key="Common.Installation.FabricApi">Fabric API</sys:String>
     <sys:String x:Key="Common.Installation.Forge">Forge</sys:String>
+    <sys:String x:Key="Download.Left.Quilt">Quilt</sys:String>
     <sys:String x:Key="Common.Installation.Iris">Iris</sys:String>
     <sys:String x:Key="Common.Installation.LabyMod">LabyMod</sys:String>
     <sys:String x:Key="Common.Installation.LegacyFabric">Legacy Fabric</sys:String>
@@ -697,6 +698,7 @@
     <sys:String x:Key="Download.Left.ResourcePack">资源包</sys:String>
     <sys:String x:Key="Download.Left.Shader">光影包</sys:String>
     <sys:String x:Key="Download.Left.World">世界</sys:String>
+    <sys:String x:Key="Download.Left.DevTools">开发者工具</sys:String>
 
     <!-- Download.Source -->
 
@@ -3607,6 +3609,45 @@
     <sys:String x:Key="Watcher.Start">开始 Minecraft 日志监控</sys:String>
     <sys:String x:Key="Watcher.WindowLoaded">Minecraft 窗口已加载：{0}（{1}）</sys:String>
     <sys:String x:Key="Watcher.WindowMaximized">已最大化 Minecraft 窗口：{0}</sys:String>
+    
+    <!--Git克隆-->
+    
+    <sys:String x:Key="Setup.GitClone.Title">Git 克隆</sys:String>
+    <sys:String x:Key="Setup.GitClone.Text">输入仓库地址，一键拉取到本地。</sys:String>
+    <sys:String x:Key="Setup.GitClone.RepositoryUrl">仓库地址 (URL)：</sys:String>
+    <sys:String x:Key="Setup.GitClone.SavePath">保存路径：</sys:String>
+    <sys:String x:Key="Setup.GitClone.BtnBrowse">浏览...</sys:String>
+    <sys:String x:Key="Setup.GitClone.BtnStart">开始克隆</sys:String>
+    <sys:String x:Key="Setup.GitClone.LogTitle">运行日志：</sys:String>
+    <sys:String x:Key="Setup.GitClone.MissingEnv.Hint">检测到您的电脑未安装 Git 环境！是否立即跳转到 Git 官方下载页面进行安装？</sys:String>
+    <sys:String x:Key="Setup.GitClone.MissingEnv.Title">环境缺失</sys:String>
+    <sys:String x:Key="Setup.GitClone.Window.SelectPath">请选择克隆保存的文件夹路径</sys:String>
+    <sys:String x:Key="Setup.GitClone.PathEmpty.Hint">地址或路径不能为空！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Hint.Title">提示</sys:String>
+    <sys:String x:Key="Setup.GitClone.RTS">准备开始...</sys:String>
+    <sys:String x:Key="Setup.GitClone.Success">克隆成功！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Egg">[Git] 尝试通过一种不可能的方式访问 GitHub……失败</sys:String>
+    <sys:String x:Key="Setup.GitClone.Egg.Solution">💡 提示：当前网络可能无法直连 GitHub。建议检查网络连接，或使用合法的网络加速工具（如 Watt Toolkit）后重试。</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError1">❌ 克隆失败：目标路径的权限过于严格，Git 出于安全考虑拒绝了操作。</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError.Solution">💡 解决方案：请复制下方命令，以管理员身份打开 CMD 运行，然后再试：</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError.Solution.Command">git config --global --add safe.directory "{0}"</sys:String>
+    <sys:String x:Key="Setup.GitClone.Failed">❌ 发生异常："{0}"</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.FolderNotEmpty">目标文件夹非空，取消克隆。</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.CheckoutProgress">检出进度: {0:F1}%</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.Receiving">接收对象中... 已接收: {0:F2} MB</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.Done">克隆完成！</sys:String>
+    
+    <!--Git克隆设置-->
+    
+    <sys:String x:Key="Setup.Git.Page.Title">SSH克隆</sys:String>
+    <sys:String x:Key="Setup.Left.Item.Git">Git与SSH</sys:String>
+    <sys:String x:Key="Setup.Git.Ssh.Check">启用SSH</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Btn">生成密钥（ed25519）</sys:String>
+    <sys:String x:Key="Setup.Git.OpenDir.Btn">打开.ssh目录</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Title">SSH密钥生成</sys:String>
+    <sys:String x:Key="Setup.Git.Ssh.Desc">开启后，“仓库地址”输入框将会接受以ssh://或git@开头的地址&#xA;首次使用请点击下方的生成密钥，然后将公钥内容添加进源代码管理的SSH公钥内</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Done.Title">生成成功</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Done.Hint">密钥已成功生成在.ssh文件夹下，公钥内容已自动复制&#xA;请将内容复制进Git远程仓库的SSH公钥输入框内，便可使用SSH克隆功能</sys:String>
 
     <!-- Gradle 构建 Zoya专属 -->
     <sys:String x:Key="Gradle.Build.Name">Gradle 构建</sys:String>
