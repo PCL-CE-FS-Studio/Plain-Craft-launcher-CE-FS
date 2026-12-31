@@ -16,7 +16,7 @@ namespace PCL;
 
 public static class ModModpack
 {
-    //TODO：此文件未完成对MMC整合包的兼容修复
+    //TODO：此文件未完成对MMC整合包的兼容修复，正在探讨完成方案
     
     // 触发整合包安装的外部接口
     /// <summary>
