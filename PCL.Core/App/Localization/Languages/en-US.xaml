@@ -3208,6 +3208,7 @@
     <sys:String x:Key="Setup.Update.Changelog.Title">About this update</sys:String>
     <sys:String x:Key="Setup.Update.Changelog.Unavailable">No changelog available...</sys:String>
     <sys:String x:Key="Setup.Update.Changelog.View">Full changelog</sys:String>
+    <sys:String x:Key="Setup.Update.Changelog.SummaryTruncated">{0}...</sys:String>
     <sys:String x:Key="Setup.Update.CheckAgain">Check again</sys:String>
     <sys:String x:Key="Setup.Update.CheckFailed">Failed to check for updates</sys:String>
     <sys:String x:Key="Setup.Update.Checking">Checking for updates...</sys:String>
@@ -3217,9 +3218,6 @@
     <sys:String x:Key="Setup.Update.Error.NetworkFailed">Unable to retrieve latest version information. Please check your network connection.</sys:String>
     <sys:String x:Key="Setup.Update.Install">Download and install</sys:String>
     <sys:String x:Key="Setup.Update.Latest">Already up to date</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Get">Get CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Label">MirrorChyan CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.ToolTip">MirrorChyan (mirrorchyan.com) is a paid third-party application distribution platform that provides high-speed download sources in China.&#xA;This is an optional service. Leaving the CDK blank does not affect normal use or updates.&#xA;If you have a MirrorChyan CDK, you can provide it to PCL CE, and the launcher will prioritize its high-speed download source for software updates. This can also help reduce pressure on the community update server...</sys:String>
     <sys:String x:Key="Setup.Update.OtherOptions.Placeholder">AquaCL 3 is the first major update of PCL CE. It brings a refreshing new design, uses the latest development technologies, completely rebuilds the core experience, and adds support for macOS, Linux, and other platforms.</sys:String>
     <sys:String x:Key="Setup.Update.OtherOptions.Title">Other update options - upgrade to AquaCL</sys:String>
     <sys:String x:Key="Setup.Update.RestartInstall">Restart to install</sys:String>
@@ -3246,6 +3244,7 @@
     <sys:String x:Key="Setup.Update.Channel.Release">Release</sys:String>
     <sys:String x:Key="Setup.Update.Channel.Release.ToolTip">A relatively stable version that only receives bug fixes and some built-in resource updates. Suitable for most users.</sys:String>
     <sys:String x:Key="Setup.Update.Channel.Title">Update channel</sys:String>
+    <sys:String x:Key="Setup.Update.By">Maintained by PCL CE FS Studio</sys:String>
 
     <!-- Setup.Update.Channel.Dev -->
 
@@ -3555,6 +3554,13 @@
     <sys:String x:Key="Update.Error.FileNotFound">Update file not found</sys:String>
     <sys:String x:Key="Update.Error.OperationFailed">An update operation failed. See the details below.</sys:String>
     <sys:String x:Key="Update.Error.Sha256Mismatch">Update file SHA256 mismatch. Expected: {0}, actual: {1}</sys:String>
+    <sys:String x:Key="Update.Error.FeedInvalid">The update feed returned invalid data</sys:String>
+    <sys:String x:Key="Update.Error.InvalidCurrentVersion">Unable to parse the current version: {0}</sys:String>
+    <sys:String x:Key="Update.Error.NoAvailableRelease">No update is available for the current version</sys:String>
+    <sys:String x:Key="Update.Error.AssetNotFound">The release does not contain an update package for this architecture</sys:String>
+    <sys:String x:Key="Update.Error.DownloadUrlInvalid">The update package download URL is invalid</sys:String>
+    <sys:String x:Key="Update.Error.MissingAssetDigest">The update package is missing its SHA256 digest</sys:String>
+    <sys:String x:Key="Update.Error.InvalidAssetDigest">The update package SHA256 digest is malformed</sys:String>
     <sys:String x:Key="Update.Error.UnableToGetUpdate">Unable to get update information</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlocked">Update failed</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlockedMessage">PCL CE cannot update because it was blocked by Windows Security or does not have sufficient permissions.&#xA;Please add the PCL CE folder to the exclusion list, or manually replace the current file with {0}PCL\Plain Craft Launcher Community Edition.exe!</sys:String>

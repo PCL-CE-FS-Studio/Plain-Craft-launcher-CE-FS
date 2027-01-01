@@ -3210,6 +3210,7 @@
     <sys:String x:Key="Setup.Update.Changelog.Title">关于此更新</sys:String>
     <sys:String x:Key="Setup.Update.Changelog.Unavailable">没有可用的更新日志...</sys:String>
     <sys:String x:Key="Setup.Update.Changelog.View">查看更新日志</sys:String>
+    <sys:String x:Key="Setup.Update.Changelog.SummaryTruncated">{0}…</sys:String>
     <sys:String x:Key="Setup.Update.CheckAgain">再次检查</sys:String>
     <sys:String x:Key="Setup.Update.CheckFailed">检查更新时出错</sys:String>
     <sys:String x:Key="Setup.Update.Checking">正在检查更新...</sys:String>
@@ -3219,9 +3220,6 @@
     <sys:String x:Key="Setup.Update.Error.NetworkFailed">无法获取最新版本信息，请检查网络连接</sys:String>
     <sys:String x:Key="Setup.Update.Install">下载并安装</sys:String>
     <sys:String x:Key="Setup.Update.Latest">已是最新版本</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Get">获取 CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Label">Mirror 酱 CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.ToolTip">Mirror 酱 (mirrorchyan.com) 是一个付费的第三方应用分发平台，用于提供国内有偿高速下载源。&#xA;这是一项可选服务，不填入 CDK 不影响正常使用与更新。&#xA;如果你有 Mirror 酱的 CDK，可以提供给 PCL CE，启动器会优先使用他们的高速下载源下载软件更新，也能缓解社区公益更新服务器的一些压力……</sys:String>
     <sys:String x:Key="Setup.Update.OtherOptions.Placeholder">AquaCL 3 是 PCL CE 的第一个主要更新，带来了让人眼前一亮的新设计，使用了最新开发技术，完全重构了基础体验，并更支持 macOS、Linux 等其他平台。</sys:String>
     <sys:String x:Key="Setup.Update.OtherOptions.Title">其他更新选项 - 升级到 AquaCL</sys:String>
     <sys:String x:Key="Setup.Update.RestartInstall">重启安装</sys:String>
@@ -3248,6 +3246,7 @@
     <sys:String x:Key="Setup.Update.Channel.Release">正式版 / Release</sys:String>
     <sys:String x:Key="Setup.Update.Channel.Release.ToolTip">较为稳定的版本，仅推送修复性更新与部分内置资源更新，适合大多数用户使用。</sys:String>
     <sys:String x:Key="Setup.Update.Channel.Title">更新通道</sys:String>
+    <sys:String x:Key="Setup.Update.By">由 PCL CE FS Studio 维护</sys:String>
 
     <!-- Setup.Update.Channel.Dev -->
 
@@ -3557,6 +3556,13 @@
     <sys:String x:Key="Update.Error.FileNotFound">找不到更新文件</sys:String>
     <sys:String x:Key="Update.Error.OperationFailed">更新操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Update.Error.Sha256Mismatch">更新文件 SHA256 不正确，应该为 {0}，实际为 {1}</sys:String>
+    <sys:String x:Key="Update.Error.FeedInvalid">更新源返回的数据无法解析</sys:String>
+    <sys:String x:Key="Update.Error.InvalidCurrentVersion">无法解析当前版本号：{0}</sys:String>
+    <sys:String x:Key="Update.Error.NoAvailableRelease">未找到适用于当前版本的更新</sys:String>
+    <sys:String x:Key="Update.Error.AssetNotFound">发布中缺少适用于当前架构的更新包</sys:String>
+    <sys:String x:Key="Update.Error.DownloadUrlInvalid">更新包下载地址无效</sys:String>
+    <sys:String x:Key="Update.Error.MissingAssetDigest">更新包缺少 SHA256 校验值</sys:String>
+    <sys:String x:Key="Update.Error.InvalidAssetDigest">更新包 SHA256 校验值格式无效</sys:String>
     <sys:String x:Key="Update.Error.UnableToGetUpdate">无法获取更新</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlocked">更新失败</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlockedMessage">由于被 Windows 安全中心拦截，或者存在权限问题，导致 PCL CE 无法更新。&#xA;请将 PCL CE 所在文件夹加入白名单，或者手动用 {0}PCL\Plain Craft Launcher Community Edition.exe 替换当前文件！</sys:String>

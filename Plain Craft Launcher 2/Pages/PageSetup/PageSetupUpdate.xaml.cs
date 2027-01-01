@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using PCL.Core.App;
@@ -21,7 +21,6 @@ public partial class PageSetupUpdate
     private void Init()
     {
         ModAnimation.AniControlEnabled += 1;
-        TextMirrorCDK.Password = Config.Update.MirrorChyanKey;
 
         ComboSystemUpdateChannel.SelectedIndex = (int)Config.Update.UpdateChannel;
         ComboSystemUpdateMode.SelectedIndex = (int)Config.Update.UpdateMode;
@@ -64,12 +63,10 @@ public partial class PageSetupUpdate
     public async void CheckUpdate()
     {
         ModBase.Log("[Update] 开始检查更新");
+        updateInfo = null;
         CardUpdate.Visibility = Visibility.Collapsed;
         CardCheck.Visibility = Visibility.Visible;
-        ModBase.Log("[Zoya]别翻了，这里没有你要找的更新包，Zoya的底力只够做手动更新。催更？先帮我把AT18打到Phi再说");
-        TextCurrentDesc.Text = "已是Zoya专属最新版（目前还没法自动更新，Zoya的底力没这么好）";
-        BtnCheckAgain.IsEnabled = true;
-        return;//依然return
+        BtnCheckAgain.IsEnabled = false;
         switch (await IsLatestAsync())
         {
             case UpdateStatus.Available:
@@ -82,11 +79,7 @@ public partial class PageSetupUpdate
                             ? UpdateChannel.beta
                             : UpdateChannel.stable, SystemInfo.IsArm64System ? UpdateArch.arm64 : UpdateArch.x64);
                     TextUpdateName.Text = "PCL CE FS " + VersionNameFormat(updateInfo.VersionName);
-                    var summary = updateInfo.Changelog.Between("<summary>", "</summary>");
-                    if (!updateInfo.Changelog.Contains("<summary>") || string.IsNullOrWhiteSpace(summary.Trim()))
-                        TextChangelog.Text = Lang.Text("Setup.Update.Changelog.Empty");
-                    else
-                        TextChangelog.Text = summary;
+                    TextChangelog.Text = _BuildChangelogSummary(updateInfo.Changelog);
                 }
                 catch (Exception ex)
                 {
@@ -246,19 +239,27 @@ public partial class PageSetupUpdate
         }
     }
 
-    private void TextMirrorCDK_PasswordChanged(object sender, EventArgs e)
-    {
-        Config.Update.MirrorChyanKey = TextMirrorCDK.Password;
-    }
-
-    private void BtnGetMirrorCDK_Click(object sender, MouseButtonEventArgs e)
-    {
-        ModBase.OpenWebsite("https://mirrorchyan.com/");
-    }
-
     private void BtnChangelog_Click(object sender, MouseButtonEventArgs e)
     {
-        ModBase.OpenWebsite("https://github.com/PCL-CE-FS-Studio/Plain-Craft-launcher-CE-FS/releases" + ModBase.versionBaseName);
+        ModBase.OpenWebsite("https://github.com/PCL-CE-FS-Studio/Plain-Craft-launcher-CE-FS/releases");
+    }
+
+    private const int ChangelogSummaryMaxLength = 300;
+
+    /// <summary>
+    /// 生成更新日志摘要：优先取 &lt;summary&gt; 标签内容，GitHub Release 正文没有该标签时取正文开头。
+    /// </summary>
+    private static string _BuildChangelogSummary(string? changelog)
+    {
+        if (string.IsNullOrWhiteSpace(changelog)) return Lang.Text("Setup.Update.Changelog.Empty");
+
+        string text = changelog;
+        string summary = text.Between("<summary>", "</summary>").Trim();
+        summary = text.Contains("<summary>") && summary.Length > 0 ? summary : text.Trim();
+        if (summary.Length == 0) return Lang.Text("Setup.Update.Changelog.Empty");
+        return summary.Length <= ChangelogSummaryMaxLength
+            ? summary
+            : Lang.Text("Setup.Update.Changelog.SummaryTruncated", summary[..ChangelogSummaryMaxLength].TrimEnd());
     }
 
     public string VersionNameFormat(string str)

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using PCL.Core.App;
@@ -14,20 +14,15 @@ public static class UpdateManager
 
     public static UpdatesWrapperModel remoteServer = new(new List<IUpdateSource>
     {
-        new UpdatesMirrorChyanModel(),
-        new UpdatesRandomModel(new[]
-        {
-            new UpdatesMinioModel("https://s3.pysio.online/pcl2-ce/", "Pysio"),
-            new UpdatesMinioModel("https://staticassets.naids.com/resources/pclce/", "Naids")
-        }),
-        new UpdatesMinioModel("https://github.com/PCL-Community/PCL2_CE_Server/raw/main/", "GitHub")
+        new UpdatesGitHubReleasesModel()
     });
 
     public static bool IsCurrentVersionBeta
     {
         get
         {
-            if (ModBase.versionBaseName.Contains("beta"))
+            if (FsReleaseVersion.TryParse(ModBase.versionBaseName, out FsReleaseVersion? currentVersion) &&
+                currentVersion!.IsBeta)
                 return true;
             return (int)Config.Update.UpdateChannel == 1;
         }
@@ -35,8 +30,6 @@ public static class UpdateManager
     
     public static UpdateEnums.VersionStatus GetVersionStatus()
     {
-        //这里先直接返回最新版，等有更新源之后再改
-        return UpdateEnums.VersionStatus.Latest;
         try
         {
             if (IsCurrentVersionBeta && (int)Config.Update.UpdateChannel != 1)
@@ -74,8 +67,6 @@ public static class UpdateManager
 
     public static void UpdateStart(UpdateEnums.UpdateType type, string receivedKey = null, bool forceValidated = false)
     {
-        //这里一样先return掉
-        return;
         var dlTargetPath = ModBase.exePath + @"PCL\Plain Craft Launcher Community Edition.exe";
         ModBase.RunInNewThread(() =>
         {
@@ -88,7 +79,10 @@ public static class UpdateManager
 
                 ModBase.WriteFile($"{ModBase.pathTemp}CEUpdateLog.md", version.Changelog);
                 ModBase.Log($"[Update] 远程最新版本: {version.VersionName}, 当前版本: {ModBase.versionBaseName}");
-                if (!(SemVer.Parse(version.VersionName) > SemVer.Parse(ModBase.versionBaseName)))
+                if (!FsReleaseVersion.TryParse(version.VersionName, out FsReleaseVersion? latestVersion) ||
+                    !FsReleaseVersion.TryParse(ModBase.versionBaseName, out FsReleaseVersion? currentVersion) ||
+                    latestVersion is null || currentVersion is null ||
+                    latestVersion.CompareTo(currentVersion) <= 0)
                     return;
                 if (type == UpdateEnums.UpdateType.PromptOnly)
                 {
@@ -161,7 +155,8 @@ public static class UpdateManager
             catch (Exception ex)
             {
                 ModBase.Log(ex, "[Update] 获取启动器更新失败");
-                if (type != UpdateEnums.UpdateType.Silent)
+                // 启动时的自动检查失败只写日志，不弹出错误提示；手动触发的更新才提示
+                if (type is not (UpdateEnums.UpdateType.Silent or UpdateEnums.UpdateType.PromptOnly))
                     HintService.Hint(Lang.Text("Update.Error.FetchFailed"), HintType.Error);
             }
         });
