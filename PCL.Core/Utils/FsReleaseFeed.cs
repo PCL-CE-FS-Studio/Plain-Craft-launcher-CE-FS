@@ -154,6 +154,9 @@ public static class FsReleaseFeed
         {
             if (entry is null) continue;
             if (!FsReleaseUpdatePolicy.IsEligibleUpdate(entry.Version, current, channel)) continue;
+            // 忽略旧版或命名不合规的发布（例如 Beta 标签下只有 Release 命名的资产），
+            // 避免它们挡住后续合规版本或误报“有可用更新”。
+            if (!_HasLauncherAssetForVersion(entry)) continue;
             if (best is null || entry.Version.CompareTo(best.Version) > 0) best = entry;
         }
 
@@ -175,6 +178,25 @@ public static class FsReleaseFeed
         selection = new FsReleaseSelection(best.Version, best.Changelog ?? string.Empty, asset.Name,
             asset.DownloadUrl, sha256);
         return FsReleaseFeedError.None;
+    }
+
+    /// <summary>
+    /// 判断发布是否包含与标签所属渠道一致的启动器资产（任一架构）。
+    /// 旧版发布可能只包含压缩包，或使用了与标签渠道不符的资产命名，此类发布不参与更新选择。
+    /// </summary>
+    private static bool _HasLauncherAssetForVersion(FsReleaseEntry entry)
+    {
+        string x64 = FsReleaseAssets.GetExpectedAssetName(entry.Version, FsReleaseArchitecture.X64);
+        string arm64 = FsReleaseAssets.GetExpectedAssetName(entry.Version, FsReleaseArchitecture.Arm64);
+        foreach (FsReleaseAssetInfo asset in entry.Assets)
+        {
+            if (asset is null || string.IsNullOrWhiteSpace(asset.Name)) continue;
+            if (string.Equals(asset.Name, x64, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(asset.Name, arm64, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+
+        return false;
     }
 
     private static bool _TryNormalizeSha256(string digest, out string? sha256)

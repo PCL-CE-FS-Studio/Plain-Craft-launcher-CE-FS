@@ -217,4 +217,84 @@ public class FsReleaseFeedTest
             Assert.AreEqual(FsReleaseFeedError.InvalidAssetDigest, result, $"应拒绝校验值：{digest}");
         }
     }
+
+    [TestMethod]
+    public void SelectUpdate_IgnoresLegacyReleasesWithMissingOrMismatchedAssets()
+    {
+        string feed = $$"""
+            [
+              {
+                "tag_name": "FS-1.1.0-Beta-emergency",
+                "draft": false,
+                "body": "legacy",
+                "assets": [
+                  { "name": "Plain.Craft.Launcher.2.zip", "browser_download_url": "{{BaseUrl}}FS-1.1.0-Beta-emergency/Plain.Craft.Launcher.2.zip", "digest": "{{Digest}}" },
+                  { "name": "PCL2_CE_Release_x64.exe", "browser_download_url": "{{BaseUrl}}FS-1.1.0-Beta-emergency/PCL2_CE_Release_x64.exe", "digest": "{{Digest}}" }
+                ]
+              },
+              {
+                "tag_name": "FS-1.1.0-Beta",
+                "draft": false,
+                "body": "legacy",
+                "assets": [
+                  { "name": "Plain.Craft.Launcher.2.zip", "browser_download_url": "{{BaseUrl}}FS-1.1.0-Beta/Plain.Craft.Launcher.2.zip", "digest": "{{Digest}}" }
+                ]
+              }
+            ]
+            """;
+
+        Assert.IsTrue(FsReleaseFeed.TryParseGitHubReleases(feed, out var entries, out _));
+
+        FsReleaseFeedError betaResult = FsReleaseFeed.TrySelectUpdate(entries, FsReleaseVersion.Parse("1.1.0-Beta"),
+            FsReleaseChannel.Beta, FsReleaseArchitecture.X64, out FsReleaseSelection? betaSelection);
+        Assert.AreEqual(FsReleaseFeedError.NoEligibleRelease, betaResult, "不合规的旧发布不应被当成可用更新");
+        Assert.IsNull(betaSelection);
+
+        FsReleaseFeedError stableResult = FsReleaseFeed.TrySelectUpdate(entries, FsReleaseVersion.Parse("1.1.0"),
+            FsReleaseChannel.Stable, FsReleaseArchitecture.X64, out FsReleaseSelection? stableSelection);
+        Assert.AreEqual(FsReleaseFeedError.NoEligibleRelease, stableResult);
+        Assert.IsNull(stableSelection);
+    }
+
+    [TestMethod]
+    public void SelectUpdate_FallsBackToOlderCompliantRelease()
+    {
+        string feed = $$"""
+            [
+              {
+                "tag_name": "FS-1.2.0-Beta",
+                "draft": false,
+                "body": "mismatched channel assets",
+                "assets": [
+                  { "name": "PCL2_CE_Release_x64.exe", "browser_download_url": "{{BaseUrl}}FS-1.2.0-Beta/PCL2_CE_Release_x64.exe", "digest": "{{Digest}}" }
+                ]
+              },
+              {
+                "tag_name": "FS-1.1.1-Beta",
+                "draft": false,
+                "body": "usable beta",
+                "assets": [
+                  { "name": "PCL2_CE_Beta_x64.exe", "browser_download_url": "{{BaseUrl}}FS-1.1.1-Beta/PCL2_CE_Beta_x64.exe", "digest": "{{Digest}}" },
+                  { "name": "PCL2_CE_Beta_ARM64.exe", "browser_download_url": "{{BaseUrl}}FS-1.1.1-Beta/PCL2_CE_Beta_ARM64.exe", "digest": "{{Digest}}" }
+                ]
+              }
+            ]
+            """;
+
+        Assert.IsTrue(FsReleaseFeed.TryParseGitHubReleases(feed, out var entries, out _));
+
+        FsReleaseFeedError x64Result = FsReleaseFeed.TrySelectUpdate(entries, FsReleaseVersion.Parse("1.1.0-Beta"),
+            FsReleaseChannel.Beta, FsReleaseArchitecture.X64, out FsReleaseSelection? x64Selection);
+        Assert.AreEqual(FsReleaseFeedError.None, x64Result);
+        Assert.IsNotNull(x64Selection);
+        Assert.AreEqual("1.1.1-Beta", x64Selection!.Version.ToString());
+        Assert.AreEqual("PCL2_CE_Beta_x64.exe", x64Selection.AssetName);
+
+        FsReleaseFeedError arm64Result = FsReleaseFeed.TrySelectUpdate(entries, FsReleaseVersion.Parse("1.1.0-Beta"),
+            FsReleaseChannel.Beta, FsReleaseArchitecture.Arm64, out FsReleaseSelection? arm64Selection);
+        Assert.AreEqual(FsReleaseFeedError.None, arm64Result);
+        Assert.IsNotNull(arm64Selection);
+        Assert.AreEqual("1.1.1-Beta", arm64Selection!.Version.ToString());
+        Assert.AreEqual("PCL2_CE_Beta_ARM64.exe", arm64Selection.AssetName);
+    }
 }

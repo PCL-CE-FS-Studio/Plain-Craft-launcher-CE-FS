@@ -67,7 +67,13 @@ public class UpdatesGitHubReleasesModel : IUpdateSource
         FsReleaseVersion current = _GetCurrentVersion();
         FsReleaseFeedError result = FsReleaseFeed.TrySelectUpdate(_GetEntries(), current, _ToChannel(channel),
             _ToArch(arch), out _);
-        return result == FsReleaseFeedError.NoEligibleRelease;
+        return result switch
+        {
+            FsReleaseFeedError.NoEligibleRelease => true,
+            FsReleaseFeedError.None => false,
+            // 资产缺失、校验值异常等属于错误，不能当成“有可用更新”，否则界面会先提示有更新再报错。
+            _ => throw new InvalidOperationException(_GetErrorMessage(result)),
+        };
     }
 
     public VersionAnnouncementDataModel GetAnnouncementList() => new()
@@ -92,17 +98,18 @@ public class UpdatesGitHubReleasesModel : IUpdateSource
             _ToArch(arch), out FsReleaseSelection? selection);
         if (result == FsReleaseFeedError.None && selection is not null) return selection;
 
-        string message = result switch
-        {
-            FsReleaseFeedError.NoEligibleRelease => Lang.Text("Update.Error.NoAvailableRelease"),
-            FsReleaseFeedError.AssetNotFound => Lang.Text("Update.Error.AssetNotFound"),
-            FsReleaseFeedError.InvalidDownloadUrl => Lang.Text("Update.Error.DownloadUrlInvalid"),
-            FsReleaseFeedError.MissingAssetDigest => Lang.Text("Update.Error.MissingAssetDigest"),
-            FsReleaseFeedError.InvalidAssetDigest => Lang.Text("Update.Error.InvalidAssetDigest"),
-            _ => Lang.Text("Update.Error.NoAvailableRelease"),
-        };
-        throw new InvalidOperationException(message);
+        throw new InvalidOperationException(_GetErrorMessage(result));
     }
+
+    private static string _GetErrorMessage(FsReleaseFeedError result) => result switch
+    {
+        FsReleaseFeedError.NoEligibleRelease => Lang.Text("Update.Error.NoAvailableRelease"),
+        FsReleaseFeedError.AssetNotFound => Lang.Text("Update.Error.AssetNotFound"),
+        FsReleaseFeedError.InvalidDownloadUrl => Lang.Text("Update.Error.DownloadUrlInvalid"),
+        FsReleaseFeedError.MissingAssetDigest => Lang.Text("Update.Error.MissingAssetDigest"),
+        FsReleaseFeedError.InvalidAssetDigest => Lang.Text("Update.Error.InvalidAssetDigest"),
+        _ => Lang.Text("Update.Error.NoAvailableRelease"),
+    };
 
     private IReadOnlyList<FsReleaseEntry> _GetEntries()
     {
