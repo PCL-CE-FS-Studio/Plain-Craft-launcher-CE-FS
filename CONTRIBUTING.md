@@ -119,7 +119,16 @@ FS 是一个基于 PCL CE 2.15.0 的社区修改版，以**稳定性、Bug 修�
 - 次版本：新功能或较大调整；
 - 修订号：普通 Bug 修复、小同步；
 - SPx：补丁/服务包（Service Pack），只包含修复与小调整，不混新功能；
-- 渠道后缀：可选 -beta、-hotfix、-emergency；正式版不带。
+- 渠道后缀：可选 `-Beta`、`-hotfix`、`-emergency`；正式版不带。
+
+### 发布标签与更新
+
+- 发布标签统一为 `FS-<版本号>`（如 `FS-1.2.0`、`FS-1.1.0-SP1`、`FS-1.2.0-Beta`）；不使用旧式 `vFS-` 前缀。
+- 版本号含 `Beta` 的发布必须以 **pre-release** 发布（Publish (Beta) 工作流）；其余正式版本（含 `SPx`、`hotfix`、`emergency`）以普通 Release 发布（Publish (Release) 工作流）。
+- 发布资产统一命名为 `PCL2_CE_Beta_{x64|ARM64}.exe`（Beta）或 `PCL2_CE_Release_{x64|ARM64}.exe`（正式），由发版工作流按构建配置生成并上传。
+- `metadata.json` 的 `base` 使用 `主.次.修订`；`suffix` 填 `SPx`、`hotfix`、`emergency` 等正式渠道后缀。`Beta` 构建配置会自动追加 `-Beta`，无需在 `suffix` 中重复；`Beta-hotfix`、`Beta-emergency` 这类组合则直接写入 `suffix`。
+- 标签版本必须与 `metadata.json` 计算出的版本完全一致，发版工作流会先校验标签与渠道，再执行构建。
+- 更新源为 `PCL-CE-FS-Studio/Plain-Craft-launcher-CE-FS` 的 GitHub Releases；Beta 渠道接收所有更新的 Beta 版本以及基线版本号递增的正式版，正式渠道只接收非 Beta 版本；同一基线版本内的先后为 `Beta` < `Beta-hotfix` < `Beta-emergency` < 正式版 < `hotfix` < `emergency`，`SPx` 排在同一基线的正式版之后。
 
 ## 语言文件（i18n）
 
