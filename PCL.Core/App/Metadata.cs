@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using PCL.Core.Utils.OS;
 
@@ -28,9 +29,16 @@ public sealed record LauncherVersionModel(
     private static readonly string? _SecretCommitInfo = EnvironmentInterop.GetSecret("GITHUB_SHA", false);
 
     /// <summary>
-    /// 基本版本名, 若 <see cref="Suffix"/> 存在实际值会附加后缀, 否则与 <see cref="BaseVersion"/> 相同
+    /// 基本版本名, 若 <see cref="Suffix"/> 存在实际值会附加后缀, 否则与 <see cref="BaseVersion"/> 相同。
+    /// 使用 Beta 构建配置时自动追加 <c>-Beta</c>；若 <see cref="Suffix"/> 已包含 Beta 则不重复追加。
     /// </summary>
-    public string BaseName { get; } = BaseVersion + (string.IsNullOrWhiteSpace(Suffix) ? "" : "-" + Suffix);
+    public string BaseName { get; } =
+        BaseVersion
+        + (string.IsNullOrWhiteSpace(Suffix) ? "" : "-" + Suffix)
+#if BETA
+        + (Suffix is not null && Suffix.Contains("Beta", StringComparison.OrdinalIgnoreCase) ? "" : "-Beta")
+#endif
+        ;
     
     /// <summary>
     /// 发行分支名

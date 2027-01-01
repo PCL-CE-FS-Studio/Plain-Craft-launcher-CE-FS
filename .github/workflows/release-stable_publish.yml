@@ -8,7 +8,21 @@ on:
     types: [published]
 
 jobs:
+  validate:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate release tag and metadata
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          EXPECT_BETA: "false"
+        run: python3 .github/scripts/validate_release.py
+
   build:
+    needs: [validate]
     if: ${{ !github.event.release.prerelease }}
     strategy:
       matrix:
@@ -26,6 +40,7 @@ jobs:
     secrets: inherit
 
   changelog:
+    needs: [validate]
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -54,8 +69,7 @@ jobs:
   rename_and_release:
     permissions:
       contents: write
-      actions: write
-    needs: [build, changelog]
+    needs: [validate, build, changelog]
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -81,10 +95,3 @@ jobs:
           files: PCL2_CE_${{ matrix.configuration }}_${{ matrix.architecture }}.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Trigger MirrorChyanUploading
-        run: |
-          gh workflow run --repo $GITHUB_REPOSITORY mirrorchyan_uploading.yml -f channel=stable -f arch=${{ matrix.architecture == 'x64' && 'x64' || 'arm64' }}
-          gh workflow run --repo $GITHUB_REPOSITORY mirrorchyan_release_note.yml
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

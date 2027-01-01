@@ -1,10 +1,10 @@
 {
   "name": "Plain Craft Launcher Community Edition",
   "version": {
-    "base": "2.15.3",
+    "base": "1.1.0",
     "upstream": "2.12.1",
-    "suffix": "Beta-1",
-    "code": 525
+    "suffix": "",
+    "code": 526
   },
   "licenses": [
     {

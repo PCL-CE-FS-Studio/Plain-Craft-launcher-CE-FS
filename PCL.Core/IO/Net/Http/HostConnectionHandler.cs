@@ -19,6 +19,12 @@ public class HostConnectionHandler
     public static HostConnectionHandler Instance { get; } = new();
     private const string ModuleName = "HostConnectionHandler";
 
+    private static readonly string HostsFilePath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.System), "drivers", "etc", "hosts");
+    private static readonly object HostsCacheLock = new();
+    private static DateTime _hostsCacheWriteTime = DateTime.MinValue;
+    private static HashSet<string> _hostsCache = new(StringComparer.OrdinalIgnoreCase);
+
     private readonly DnsQuery _dnsQuery = DnsQuery.Instance;
     private static readonly TimeSpan _CacheDuration = TimeSpan.FromMinutes(10); // 10 分钟缓存(RFC 建议值)
     private const int WaitTasks = 2;
@@ -39,7 +45,9 @@ public class HostConnectionHandler
             return await _ConnectToAddressAsync(directIp, port, cancellationToken).ConfigureAwait(false);
         }
 
-        var addresses = await _dnsQuery.QueryForIpAsync(host, cancellationToken).ConfigureAwait(false);
+        // hosts 映射或本地加速器（如将域名指向 127.0.0.1）应优先于 DoH，否则会绕过本地代理导致 TLS 握手失败
+        IPAddress[]? addresses = await _TryGetSystemOverrideAsync(host, cancellationToken).ConfigureAwait(false)
+                                 ?? await _dnsQuery.QueryForIpAsync(host, cancellationToken).ConfigureAwait(false);
         if (addresses is null || addresses.Length == 0)
         {
             throw new HttpRequestException($"DNS resolution failed for {host}");
@@ -204,6 +212,59 @@ public class HostConnectionHandler
         {
             socket.Dispose();
             throw new HttpRequestException($"Connection to {ip}:{port} failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// 获取系统 DNS 解析结果中的显式覆盖：解析到回环地址，或域名出现在 hosts 文件中。
+    /// 这类映射通常来自本地加速器，应直接使用，不应被 DoH 解析结果覆盖。
+    /// </summary>
+    private static async Task<IPAddress[]?> _TryGetSystemOverrideAsync(string host, CancellationToken cancellationToken)
+    {
+        try
+        {
+            IPAddress[] addresses = await System.Net.Dns.GetHostAddressesAsync(host, cancellationToken)
+                .ConfigureAwait(false);
+            if (addresses.Length == 0) return null;
+            if (addresses.All(IPAddress.IsLoopback) || _IsHostMappedInHostsFile(host)) return addresses;
+            return null;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return null;
+        }
+    }
+
+    private static bool _IsHostMappedInHostsFile(string host)
+    {
+        try
+        {
+            string path = HostsFilePath;
+            DateTime writeTime = File.GetLastWriteTimeUtc(path);
+            lock (HostsCacheLock)
+            {
+                if (writeTime != _hostsCacheWriteTime)
+                {
+                    var entries = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (string rawLine in File.ReadLines(path))
+                    {
+                        string line = rawLine;
+                        int commentIndex = line.IndexOf('#');
+                        if (commentIndex >= 0) line = line[..commentIndex];
+                        string[] parts = line.Split([' ', '\t'], StringSplitOptions.RemoveEmptyEntries);
+                        for (int i = 1; i < parts.Length; i++) entries.Add(parts[i]);
+                    }
+
+                    _hostsCache = entries;
+                    _hostsCacheWriteTime = writeTime;
+                }
+
+                return _hostsCache.Contains(host);
+            }
+        }
+        catch
+        {
+            return false;
         }
     }
 
