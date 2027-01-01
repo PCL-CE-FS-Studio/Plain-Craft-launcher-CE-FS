@@ -258,7 +258,7 @@ public partial class PageSetupUpdate
 
     private void BtnChangelog_Click(object sender, MouseButtonEventArgs e)
     {
-        ModBase.OpenWebsite("https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS/releases" + ModBase.versionBaseName);
+        ModBase.OpenWebsite("https://github.com/PCL-CE-FS-Studio/Plain-Craft-launcher-CE-FS/releases" + ModBase.versionBaseName);
     }
 
     public string VersionNameFormat(string str)
