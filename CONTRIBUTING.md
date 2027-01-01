@@ -6,7 +6,7 @@ FS 是一个基于 PCL CE 2.15.0 的社区修改版，以**稳定性、Bug 修�
 
 ## 开始之前
 
-- 先看 [Issues](https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS/issues) 有没有能参与的任务。
+- 先看 [Issues](https://github.com/PCL-CE-FS-Studio/Plain-Craft-launcher-CE-FS/issues) 有没有能参与的任务。
 - 想加功能，请先开 **新功能提案** Issue，经过初筛与社区投票/优先级评估后再动手。
 - 提交前先搜一下是否已有相同 Issue/PR。
 
@@ -26,7 +26,7 @@ FS 是一个基于 PCL CE 2.15.0 的社区修改版，以**稳定性、Bug 修�
 1. Fork 本仓库并克隆：
 
    ```bash
-   git clone https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS.git
+   git clone https://github.com/PCL-CE-FS-Studio/Plain-Craft-launcher-CE-FS.git
    ```
 
 2. 创建分支：

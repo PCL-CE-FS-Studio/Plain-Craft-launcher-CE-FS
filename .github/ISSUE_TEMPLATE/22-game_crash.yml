@@ -33,7 +33,7 @@ body:
       options:
         - label: "**我已尝试使用其他启动器（如 [HMCL] (https://hmcl.huangyuhui.net/download) ）启动，HMCL 没有出现问题**（如果其他启动器也无法启动就一般不是 PCL CE FS 导致的问题，请 **不要** 提交反馈） / **I have tried launching with [HMCL](https://hmcl.huangyuhui.net/download), and HMCL works without issues**. If HMCL also fails to launch, the problem is usually not caused by PCL CE FS, so please **do not** submit feedback."
           required: true
-        - label: "我已在 [Issues 页面](https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS/issues?q=is%3Aissue+) 中搜索，确认了这一 Bug 未被提交过 / I have searched the [Issues page](https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS/issues?q=is%3Aissue+) and confirmed that this bug has not been reported yet."
+        - label: "我已在 [Issues 页面](https://github.com/PCL-CE-FS-Studio/Plain-Craft-launcher-CE-FS/issues?q=is%3Aissue+) 中搜索，确认了这一 Bug 未被提交过 / I have searched the [Issues page](https://github.com/PCL-CE-FS-Studio/Plain-Craft-launcher-CE-FS/issues?q=is%3Aissue+) and confirmed that this bug has not been reported yet."
           required: true
         - label: "我确认只是全部选中而没有仔细确认就直接提交了这个 Issue，并且同意这个 Issue 可以直接被关闭 / I confirm that I checked all boxes without carefully reading them, and agree that this issue may be closed directly."
           required: false
